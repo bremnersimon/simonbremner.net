@@ -21,10 +21,28 @@ const lcpPhoto = galleryPhotos[0];
 
     <section id="gallery" class="w-full pt-24 pb-20">
         <Container>
-            <h1 class="text-4xl font-bold mb-8">
-                <span class="">A Multidisciplinary Visual Creative working</span>
-                <span class="text-primary">{"."}</span>
-            </h1>
+            <section class="min-h-[50vh] flex flex-col justify-center">
+                
+                <h1 class="text-4xl md:text-6xl font-bold mb-8 max-w-lg">
+                    Creative ideas for a cookie-cutter world<span class="text-primary">.</span>
+                </h1>
+            </section>
+            <section class="min-h-[50vh] flex flex-col justify-center">
+                <div class="w-full rounded-md grid grid-cols-1 gap-4 md:grid-cols-3">
+                    <div class="min-h-25 bg-foreground rounded-md p-4 md:p-8 text-background flex flex-col gap-2">
+                        <h1 class="font-bold text-xl">Design<span class="text-primary">.</span></h1>
+                        <p class="text-background-muted text-sm font-regular">This is some texts that goes here to make it look like I've said something. Hopefully it confused you to think I said something.</p>
+                    </div>
+                    <div class="min-h-25 bg-foreground rounded-md p-4 md:p-8 text-background flex flex-col gap-2">
+                        <h1 class="font-bold text-xl">Development<span class="text-primary">.</span></h1>
+                        <p class="text-background-muted text-sm font-regular">This is some texts that goes here to make it look like I've said something. Hopefully it confused you to think I said something.</p>
+                    </div>
+                    <div class="min-h-25 bg-foreground rounded-md p-4 md:p-8 text-background flex flex-col gap-2">
+                        <h1 class="font-bold text-xl">Photography<span class="text-primary">.</span></h1>
+                        <p class="text-background-muted text-sm font-regular">This is some texts that goes here to make it look like I've said something. Hopefully it confused you to think I said something.</p>
+                    </div>
+                </div>
+            </section>
         </Container>
     </section>
 </PageLayout>

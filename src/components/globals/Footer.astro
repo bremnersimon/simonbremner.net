@@ -4,7 +4,10 @@ import SocialLinkItem from "@/components/main/SocialLinkItem.astro";
 import SocialLinks from "@/components/main/SocialLinks.astro";
 import { getSocialLinks } from "@/lib/sanity";
 import type { FooterProps } from "@/types";
-import { navigationLinks, type NavigationLinkProps } from "@/utils/navigationLinks";
+import {
+	navigationLinks,
+	type NavigationLinkProps,
+} from "@/utils/navigationLinks";
 import { tagline } from "@/utils/definedContent";
 const { year = 2025 } = Astro.props as FooterProps;
 
@@ -12,13 +15,13 @@ const socialLinks = await getSocialLinks();
 // getSocialLinks() folds the resume entry in with the socials; it is the only one
 // pointing at a Sanity file asset.
 const isResume = (link: (typeof socialLinks)[number]) =>
-  link.href.includes("/files/") || /resume|cv/i.test(link.label);
+	link.href.includes("/files/") || /resume|cv/i.test(link.label);
 const resumeLink = socialLinks.find(isResume);
 const socialOnly = socialLinks.filter((link) => !isResume(link));
 
 const headingClass = "text-sm font-bold text-foreground";
 const linkClass =
-  "inline-flex min-h-8 items-center text-sm text-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+	"inline-flex min-h-8 items-center text-sm text-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 ---
 
 <footer class="w-full overflow-hidden border-t mt-16">
@@ -46,7 +49,7 @@ const linkClass =
       <div >
         <h2 class={headingClass}>Explore</h2>
         <nav aria-label="Footer">
-          <ul class="mt-4 space-y-3">
+          <ul class="mt-4">
             {
               navigationLinks.map((link: NavigationLinkProps) => (
                 <li>
@@ -80,7 +83,7 @@ const linkClass =
       class="border-t py-6 px-4 md:px-0 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
     >
       <p class="text-sm text-muted-foreground">
-        © {year} simonbremner.net. All rights reserved.
+        © {year} simonbremner.net
       </p>
       <!-- <p class="text-sm text-muted-foreground">Built with Astro</p> -->
     </div>
