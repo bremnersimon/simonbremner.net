@@ -25,9 +25,7 @@ const lcpPhoto = galleryPhotos[0];
                     rel="preload"
                     as="image"
                     href={lcpPhoto.image.src}
-                    imagesrcset={
-                        lcpPhoto.image.srcSetAvif || lcpPhoto.image.srcSetWebp
-                    }
+                    imagesrcset={lcpPhoto.image.srcSetWebp}
                     imagesizes={lcpPhoto.image.sizes}
                     fetchpriority="high"
                 />

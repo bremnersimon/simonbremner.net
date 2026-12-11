@@ -11,6 +11,7 @@ const initialPhotosPerPage = 6;
 const photos = await getAllPhotos(initialPhotosPerPage, 0);
 const galleryPhotos = photos.map(mapGalleryPhoto);
 const lcpPhoto = galleryPhotos[0];
+import { tagline } from "@/utils/definedContent";
 ---
 
 <PageLayout
@@ -21,11 +22,16 @@ const lcpPhoto = galleryPhotos[0];
 
     <section id="gallery" class="w-full pt-24 pb-20">
         <Container>
-            <section class="min-h-[50vh] flex flex-col justify-center">
+            <section class="min-h-[50vh] flex flex-col justify-center py-20">
                 
-                <h1 class="text-4xl md:text-6xl font-bold mb-8 max-w-lg">
-                    Creative ideas for a cookie-cutter world<span class="text-primary">.</span>
+                <h1 class="text-4xl md:text-6xl font-bold mb-8 text-center">
+                    {tagline}<span class="text-primary">.</span>
                 </h1>
+                <img
+                    src={ogImage.src}
+                    alt={"hero image"}
+                    class="w-full h-auto rounded-md"
+                />
             </section>
             <section class="min-h-[50vh] flex flex-col justify-center">
                 <div class="w-full rounded-md grid grid-cols-1 gap-4 md:grid-cols-3">
