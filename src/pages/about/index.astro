@@ -37,8 +37,25 @@ const [cameras, lenses, softwareItems, socialLinks] = await Promise.all([
       <div>
         <h1 class="text-4xl font-bold">Hello, my name is Simon Bremner<span class="text-primary">.</span></h1>
         <p class="leading-relaxed mt-4">{introText}</p>
+        <div class="flex flex-row gap-2">
+            {socialLinks.map((link) => (
+              <a href={link.href} class="inline-flex min-h-8 items-center text-sm text-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                <img
+                  src={link.iconUrl}
+                  alt=""
+                  aria-hidden="true"
+                  width={20}
+                  height={20}
+                  loading="lazy"
+                  decoding="async"
+                  class="shrink-0 object-contain"
+                  style={`width:16px;height:16px`}
+                />
+              </a>
+            ))}
+          </div>
       </div>
-      <SocialLinks links={socialLinks} />
+      
     </div>
       <FilmDistortionImage
         client:visible

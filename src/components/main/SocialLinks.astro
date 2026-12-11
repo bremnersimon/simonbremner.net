@@ -1,22 +1,22 @@
 ---
-import SocialLinkItem from "@/components/main/SocialLinkItem.astro";
+import LinkItem from "@/components/main/LinkItem.astro";
 import { cn } from "@/lib/utils";
-import type { SocialLink } from "@/lib/sanity";
+import type { LinkItem as LinkItemProps } from "@/types";
 
 interface Props {
-    links: SocialLink[];
-    layout?: "stacked" | "inline";
-    ariaLabel?: string;
-    textClass?: string;
-    class?: string;
+	links: LinkItemProps[];
+	layout?: "stacked" | "inline";
+	ariaLabel?: string;
+	textClass?: string;
+	class?: string;
 }
 
 const {
-    links,
-    layout = "stacked",
-    ariaLabel = "Social media and resume links",
-    textClass = "text-sm sm:text-base",
-    class: className,
+	links,
+	layout = "stacked",
+	ariaLabel = "Social media and resume links",
+	textClass = "text-sm sm:text-base",
+	class: className,
 } = Astro.props;
 ---
 
@@ -31,9 +31,9 @@ const {
                         : "flex flex-row flex-wrap items-center gap-x-6 gap-y-2",
                 )}
             >
-                {links.map((link: SocialLink) => (
+                {links.map((link: LinkItemProps) => (
                     <li>
-                        <SocialLinkItem link={link} />
+                        <LinkItem link={link} />
                     </li>
                 ))}
             </ul>

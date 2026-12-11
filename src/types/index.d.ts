@@ -1,4 +1,11 @@
 // Main Types
+export interface LinkItem {
+	label: string;
+	href: string;
+	iconUrl?: string;
+	isExternal?: boolean;
+}
+
 export interface ProjectCardProps {
 	[x: string]: unknown;
 	_id: string;

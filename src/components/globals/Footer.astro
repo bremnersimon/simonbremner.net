@@ -24,55 +24,68 @@ const linkClass =
 
 <footer class="w-full overflow-hidden border-t mt-16">
   <Container>
-    <div
-      class="grid grid-cols-1 gap-10 py-12 px-4 sm:grid-cols-2 md:grid-cols-3 md:px-0"
-    >
+    <div class="grid grid-cols-1 gap-10 py-12 px-4 sm:grid-cols-2 md:grid-cols-3 md:px-0">
       <div>
-        <a href="/" class="text-2xl font-bold">Simon Bremner<span class="text-primary">.</span></a>
+        <a href="/" class="text-2xl font-bold">
+          Simon Bremner<span class="text-primary">.</span>
+        </a>
         <p class="mt-3 max-w-xs text-sm text-muted-foreground leading-relaxed">
-          {tagline}<span class="text-primary">.</span>
+          {tagline}
+          <span class="text-primary">.</span>
         </p>
       </div>
 
-      <div >
+      <div>
         <h2 class={headingClass}>Explore</h2>
         <nav aria-label="Footer">
           <ul class="mt-4">
-            {
-              navigationLinks.map((link: NavigationLinkProps) => (
-                <li class="group">
-                  <a href={link.href} class={`${linkClass}`}>
-                    {link.title}
-                  </a><span class="text-primary opacity-0 group-hover:opacity-100">.</span>
-                </li>
-              ))
-            }
+            {navigationLinks.map((link: NavigationLinkProps) => (
+              <li class="group">
+                <a href={link.href} class={`${linkClass}`}>
+                  {link.title}
+                </a>
+                <span class="text-primary opacity-0 group-hover:opacity-100">
+                  .
+                </span>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>
 
-      {
-        socialLinks.length > 0 && (
-          <div>
-            <h2 class={headingClass}>Connect</h2>
-            <SocialLinks
+      {socialLinks.length > 0 && (
+        <div>
+          <h2 class={headingClass}>Connect</h2>
+          <div class="flex flex-row gap-2">
+            {socialLinks.map((link) => (
+              <a href={link.href} class={linkClass}>
+                <img
+                  src={link.iconUrl}
+                  alt=""
+                  aria-hidden="true"
+                  width={20}
+                  height={20}
+                  loading="lazy"
+                  decoding="async"
+                  class="shrink-0 object-contain"
+                  style={`width:16px;height:16px`}
+                />
+              </a>
+            ))}
+          </div>
+          {/* <SocialLinks
               links={socialLinks}
               layout="stacked"
               ariaLabel="Social media links"
               textClass="text-sm font-bold"
               class="mt-4"
-            />
-          </div>
-        )
-      }
+            /> */}
+        </div>
+      )}
     </div>
 
-    <div
-      class="border-t py-6 px-4 md:px-0 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
-    >
-      <p class="text-sm text-muted-foreground">
-        © {year} simonbremner.net
-      </p>
+    <div class="border-t py-6 px-4 md:px-0 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-sm text-muted-foreground">© {year} simonbremner.net</p>
       <!-- <p class="text-sm text-muted-foreground">Built with Astro</p> -->
     </div>
   </Container>
