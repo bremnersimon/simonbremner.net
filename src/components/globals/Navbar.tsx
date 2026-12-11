@@ -1,7 +1,9 @@
 import {
-	isTransitionBeforePreparationEvent,
-	isTransitionBeforeSwapEvent,
 	navigate,
+} from "astro:transitions/client";
+import type {
+	TransitionBeforePreparationEvent,
+	TransitionBeforeSwapEvent,
 } from "astro:transitions/client";
 import acfpLogo from "@/assets/clients/acfp.svg?url";
 import deviceMagicLogo from "@/assets/clients/devicemagic.svg?url";
@@ -232,8 +234,7 @@ export const Navbar = () => {
 				setIsNavigating(false);
 			}
 		};
-		const beforePreparation = (event: Event) => {
-			if (!isTransitionBeforePreparationEvent(event)) return;
+		const beforePreparation = (event: TransitionBeforePreparationEvent) => {
 			const pending = menuNavigationRef.current;
 			if (!pending) return;
 			if (event.info !== pending) {
@@ -252,11 +253,13 @@ export const Navbar = () => {
 				{ once: true },
 			);
 		};
-		const beforeSwap = (event: Event) => {
-			if (!isTransitionBeforeSwapEvent(event)) return;
+		const beforeSwap = (event: TransitionBeforeSwapEvent) => {
 			const pending = menuNavigationRef.current;
 			if (pending && event.info === pending) {
 				pending.swapped = true;
+				// skipTransition() rejects viewTransition.ready with an AbortError;
+				// swallow it so it doesn't surface as an unhandled rejection.
+				event.viewTransition.ready.catch(() => {});
 				event.viewTransition.skipTransition();
 			}
 		};
