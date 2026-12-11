@@ -1,6 +1,4 @@
-import {
-	navigate,
-} from "astro:transitions/client";
+import { navigate } from "astro:transitions/client";
 import type {
 	TransitionBeforePreparationEvent,
 	TransitionBeforeSwapEvent,
