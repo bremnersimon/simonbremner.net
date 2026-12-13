@@ -758,7 +758,7 @@ const MasonryGallery = ({
 																		Shutter
 																	</span>
 																	<span className="text-lg font-medium text-gray-900 dark:text-gray-100">
-																		{selected.shutterSpeed}
+																		{selected.shutterSpeed}s
 																	</span>
 																</div>
 															)}
