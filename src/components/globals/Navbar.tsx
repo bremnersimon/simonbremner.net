@@ -594,14 +594,14 @@ export const Navbar = () => {
 											{/* Highlight keeps the text legible over the image */}
 											<span
 												className={`inline-block box-decoration-clone py-1 pr-5 transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:scroll-py-72 ${
-													dimmed ? "opacity-50" : "opacity-100"
-												} ${highlighted ? "translate-x-3 motion-reduce:translate-x-0" : "translate-x-0"}`}
+													dimmed ? "opacity-100 md:opacity-50" : "opacity-100"
+												} ${highlighted ? "md:translate-x-3 motion-reduce:translate-x-0" : "translate-x-0"}`}
 											>
 												{link.title}
 												<span
 													aria-hidden="true"
 													className={`text-primary transition-opacity duration-300 ease-out motion-reduce:transition-none ${
-														highlighted ? "opacity-100" : "opacity-0"
+														highlighted ? "opacity-100" : "opacity-100 md:opacity-0"
 													}`}
 												>
 													.
