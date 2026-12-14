@@ -164,7 +164,7 @@ const MenuIcon = ({ isOpen }: MenuIconProps) => {
 	const lineBase =
 		"absolute left-0 h-[2px] rounded-full bg-foreground transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none";
 	return (
-		<span aria-hidden="true" className="relative block h-3.5 w-6">
+		<span aria-hidden="true" className="relative block h-3.5 w-6 group">
 			<span
 				className={`${lineBase} w-6 ${
 					isOpen ? "top-1.5 rotate-45" : "top-0 rotate-0"
@@ -470,7 +470,7 @@ export const Navbar = () => {
 						disabled={isNavigating}
 						className="flex cursor-pointer items-center gap-2 px-2 py-2 text-sm font-bold"
 					>
-						<span className="uppercase tracking-widest">Menu</span>
+						{/* <span className="uppercase tracking-widest">Menu</span> */}
 						<MenuIcon isOpen={isMenuOpen} />
 					</button>
 					<ThemeToggle isDisabled={isMenuOpen} />
