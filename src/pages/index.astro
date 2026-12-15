@@ -1,49 +1,13 @@
 ---
 import ogImage from "@/assets/main-og-image.jpg";
-import designImage from "@/assets/payorsight-home.svg";
-import developmentImage from "@/assets/pe-home.png";
-import photographyImage from "@/assets/photography-home.jpg";
-import Container from "@/components/main/Container.astro";
+
+import headshotBackground from "@/assets/sb-headshot-bg.jpg";
+import headshotMask from "@/assets/sb-mask.png";
 import { ScrollingServices } from "@/components/main/ScrollingServices";
+import { HomeHero } from "@/components/main/HomeHero";
 import PageLayout from "@/layout/PageLayout.astro";
-import { mapGalleryPhoto } from "@/lib/galleryPhoto";
-import { getAllPhotos } from "@/lib/sanity";
-
-const initialPhotosPerPage = 6;
-const photos = await getAllPhotos(initialPhotosPerPage, 0);
-const galleryPhotos = photos.map(mapGalleryPhoto);
-const lcpPhoto = galleryPhotos[0];
-import { tagline } from "@/utils/definedContent";
-
-const services = [
-	{
-		title: "Photography",
-		description:
-			"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-		imageSrc: photographyImage.src,
-		imageAlt: "photography image",
-		linkLabel: "View Gallery",
-		href: "/gallery",
-	},
-	{
-		title: "Design",
-		description:
-			"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-		imageSrc: designImage.src,
-		imageAlt: "design image",
-		linkLabel: "View Portfolio",
-		href: "/portfolio?category=design",
-	},
-	{
-		title: "Development",
-		description:
-			"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-		imageSrc: developmentImage.src,
-		imageAlt: "development image",
-		linkLabel: "View Portfolio",
-		href: "/portfolio?category=development",
-	},
-];
+import { tagline } from "@/utils/globalContent";
+import { services } from "@/utils/globalContent";
 ---
 
 <PageLayout
@@ -52,20 +16,11 @@ const services = [
     image={ogImage}
 >
 
-    <section id="gallery" class="w-full pt-24 pb-20">
-        <Container>
-            <section class=" flex flex-col justify-center py-20">
-                
-                <h1 class="text-4xl md:text-6xl font-bold mb-8 text-center">
-                    {tagline}<span class="text-primary">.</span>
-                </h1>
-                <!-- <img
-                    src={ogImage.src}
-                    alt={"hero image"}
-                    class="w-full h-auto rounded-md"
-                /> -->
-            </section>
-        </Container>
-    </section>
+    <HomeHero
+        client:load
+        backgroundImage={headshotBackground.src}
+        maskImage={headshotMask.src}
+        description={tagline}
+    />
     <ScrollingServices client:load items={services} />
 </PageLayout>

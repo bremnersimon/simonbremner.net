@@ -4,11 +4,11 @@ import SocialLinkItem from "@/components/main/SocialLinkItem.astro";
 import SocialLinks from "@/components/main/SocialLinks.astro";
 import { getSocialLinks } from "@/lib/sanity";
 import type { FooterProps } from "@/types";
-import { tagline } from "@/utils/definedContent";
+import { tagline } from "@/utils/globalContent";
 import {
 	type NavigationLinkProps,
 	navigationLinks,
-} from "@/utils/navigationLinks";
+} from "@/utils/globalContent";
 const { year = 2025 } = Astro.props as FooterProps;
 
 const socialLinks = await getSocialLinks();

@@ -15,7 +15,7 @@ import { useLogoCardSrc } from "@/components/globals/useLogoCardSrc";
 import {
 	type NavigationLinkProps,
 	navigationLinks,
-} from "@/utils/navigationLinks";
+} from "@/utils/globalContent";
 import type { ImageMetadata } from "astro";
 import {
 	AnimatePresence,
@@ -434,7 +434,7 @@ export const Navbar = () => {
 	}`;
 
 	return (
-		<header className="bg-background fixed top-0 right-0 left-0 z-20 w-full">
+		<header className="bg-background/60 backdrop-blur-sm fixed top-0 right-0 left-0 z-20 w-full">
 			<div className="container mx-auto flex h-14 w-full items-center justify-between px-4 md:px-0">
 				{/* biome-ignore lint/a11y/useAnchorContent: No fix is working to resolve this linting error */}
 				<a

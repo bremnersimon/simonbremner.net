@@ -1,11 +1,10 @@
 ---
 import ogImage from "@/assets/about-og-image.jpg";
-import headshot from "@/assets/sb-headshot.jpg";
-import AnimatedHero from "@/components/main/AnimatedHero.astro";
+import headshotBackground from "@/assets/sb-headshot-bg.jpg";
+import headshotMask from "@/assets/sb-mask.png";
 import Container from "@/components/main/Container.astro";
 import EquipmentSection from "@/components/main/EquipmentSection.astro";
-import SocialLinks from "@/components/main/SocialLinks.astro";
-import FilmDistortionImage from "@/components/webgl/FilmDistortionImage";
+import { HomeHero } from "@/components/main/HomeHero";
 import PageLayout from "@/layout/PageLayout.astro";
 import {
 	getCameras,
@@ -14,9 +13,7 @@ import {
 	getSoftwareTypes,
 } from "@/lib/sanity";
 import type { Camera, Lens, SoftwareType } from "@/types/sanity/sanity.types";
-
-const introText: string =
-	"A Multidisciplinary Visual Creative using Design, Development, and Photography to bring ideas to life. I hope you enjoy";
+import { tagline } from "@/utils/globalContent";
 
 // Fetch equipment data
 const [cameras, lenses, softwareItems, socialLinks] = await Promise.all([
@@ -32,40 +29,13 @@ const [cameras, lenses, softwareItems, socialLinks] = await Promise.all([
   description="About Simon Bremner"
   image={ogImage}
 >
-  <Container className="px-4 lg:px-0 pt-24 pb-20">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
-      <div>
-        <h1 class="text-4xl font-bold">Hello, my name is Simon Bremner<span class="text-primary">.</span></h1>
-        <p class="leading-relaxed mt-4">{introText}</p>
-        <div class="flex flex-row gap-2">
-            {socialLinks.map((link) => (
-              <a href={link.href} class="inline-flex min-h-8 items-center text-sm text-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                <img
-                  src={link.iconUrl}
-                  alt=""
-                  aria-hidden="true"
-                  width={20}
-                  height={20}
-                  loading="lazy"
-                  decoding="async"
-                  class="shrink-0 object-contain"
-                  style={`width:16px;height:16px`}
-                />
-              </a>
-            ))}
-          </div>
-      </div>
-      
-    </div>
-      <FilmDistortionImage
-        client:visible
-        src={headshot.src}
-        alt="Portrait of Simon Bremner"
-        className="block w-full h-auto"
-        width={headshot.width}
-        height={headshot.height}
-      />
-  </Container>
+  <HomeHero
+    client:load
+    backgroundImage={headshotBackground.src}
+    maskImage={headshotMask.src}
+    description={tagline}
+    socialLinks={socialLinks}
+  />
 
   {/* Equipment Section */}
   {
