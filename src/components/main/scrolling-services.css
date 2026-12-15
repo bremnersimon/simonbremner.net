@@ -42,8 +42,8 @@
 	pointer-events: none;
 	background-image: radial-gradient(
 		ellipse at center,
-		color-mix(in oklab, var(--service-colour) 24%, var(--background)),
-		var(--background) 65%
+		color-mix(in oklab, var(--service-colour) 50%, var(--background)),
+		var(--background) 100%
 	);
 	background-size: 180% 180%;
 	background-position: 20% 80%;
@@ -59,11 +59,11 @@
 }
 
 .services-backdrop[data-colour="1"] {
-	--service-colour: var(--home-cream);
+	--service-colour: var(--cream-color);
 }
 
 .services-backdrop[data-colour="2"] {
-	--service-colour: var(--home-blue);
+	--service-colour: var(--blue-color);
 }
 
 .services-card {

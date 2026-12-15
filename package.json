@@ -12,7 +12,9 @@
 		"lint": "biome check",
 		"format": "biome format",
 		"format:check": "biome check --apply",
-		"format:write": "biome format --write"
+		"format:write": "biome format --write",
+		"d staging": "sst deploy --stage staging",
+		"d production": "sst deploy --stage production"
 	},
 	"dependencies": {
 		"@astrojs/check": "0.9.12",
@@ -45,7 +47,7 @@
 		"@types/react-dom": "^19.2.3",
 		"@types/react-is": "^19.2.0",
 		"astro": "7.5.1",
-		"astro-sst": "3.1.4",
+		"astro-sst": "npm:@sst-community/astro-sst@4.0.1",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
 		"cn": "^0.2.6",

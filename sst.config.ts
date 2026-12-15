@@ -52,6 +52,9 @@ export default $config({
 		}
 
 		new sst.aws.Astro("simonbremner-net", {
+			server: {
+				runtime: "nodejs22.x",
+			},
 			domain: {
 				name:
 					$app.stage === "production"

@@ -21,9 +21,9 @@
 	--popover-foreground: oklch(0.145 0 0);
 	--primary: oklch(64.605% 0.1943 41.103);
 	--primary-foreground: hsl(60 9.1% 97.8%);
-	--home-cream: oklch(0.9173 0.041 60.14);
-	--home-blue: oklch(0.3774 0.0453 274.02);
-	--secondary: hsl(60 4.8% 95.9%);
+	--cream-color: oklch(91.728% 0.04094 60.068);
+	--blue-color: oklch(0.3774 0.0453 274.02);
+	--secondary: hsl(60, 11%, 2%);
 	--secondary-foreground: hsl(24 9.8% 10%);
 	--muted: hsl(60 4.8% 95.9%);
 	--muted-foreground: hsl(25 5.3% 44.7%);

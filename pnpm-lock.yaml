@@ -99,8 +99,8 @@ importers:
         specifier: 7.5.1
         version: 7.5.1(@types/node@24.13.3)(esbuild@0.25.6)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0)
       astro-sst:
-        specifier: 3.1.4
-        version: 3.1.4
+        specifier: npm:@sst-community/astro-sst@4.0.1
+        version: '@sst-community/astro-sst@4.0.1(astro@7.5.1(@types/node@24.13.3)(esbuild@0.25.6)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0))'
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -219,7 +219,7 @@ importers:
         version: 2.5.6
       '@tailwindcss/vite':
         specifier: ^4.3.3
-        version: 4.3.3(vite@8.3.8(@types/node@24.13.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0))
+        version: 4.3.3(vite@8.4.2(@types/node@24.13.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0))
       '@types/node':
         specifier: ^24.0.0
         version: 24.13.3
@@ -4911,6 +4911,11 @@ packages:
     resolution: {integrity: sha512-tlqY9xq5ukxTUZBmoOp+m61cqwQD5pHJtFY3Mn8CA8ps6yghLH/Hw8UPdqg4OLmFW3IFlcXnQNmo/dh8HzXYIQ==}
     engines: {node: '>=18'}
 
+  '@sst-community/astro-sst@4.0.1':
+    resolution: {integrity: sha512-L7wln+/d9iOuopa8I27Vr9zrGHaVdwzNk4u8/wrN6B4HX2V+NgeA04A+3ojdsL5knhNfKOXft8NFVnXPl0RkvQ==}
+    peerDependencies:
+      astro: ^5.6.0 || ^6.0.0 || ^7.0.0
+
   '@tailwindcss/node@4.3.3':
     resolution: {integrity: sha512-/T8IKEsf9VTU6tLjgC7+sv2mOPtQxzE2jMw7u4Tt40Tx+QSZxpzh95/H6cMKoja9XuW7iMdLJYBB0o9G1CaAgg==}
 
@@ -5405,9 +5410,6 @@ packages:
   artichokie@0.4.5:
     resolution: {integrity: sha512-ma9643oYgSgA6CeDvKIU0zxL1eKOkbgH8/v83xFpFYB2VOPFoEmmg1iC+ooHFjLIJ3qdtfwPbEKpIW3/YxPovg==}
     engines: {node: ^18.0.0 || >=20.0.0}
-
-  astro-sst@3.1.4:
-    resolution: {integrity: sha512-tVb/z6xm8pQRaJS1Tt8df04fGUuWCBZaWjW+h1ofdT/SpYwBVRIPAB1YDYQG/Bl+UdHOdD9cdDO2SKYfhsxjvA==}
 
   astro@7.5.1:
     resolution: {integrity: sha512-YwXovWCV3QKNwAifNMKqqi1SXJ2kcOcdwIEi2k95GlqcmGK1YxOuzkQacAcLqt8qdNiZh7grRHYOGyteX1VITQ==}
@@ -14137,6 +14139,16 @@ snapshots:
       '@babel/runtime': 7.29.7
       vite: 8.3.8(@types/node@24.13.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0)
 
+  '@rolldown/plugin-babel@0.3.1(@babel/core@7.29.7(supports-color@8.1.1))(@babel/runtime@7.29.7)(rolldown@1.4.0)(vite@8.4.2(@types/node@24.13.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0))':
+    dependencies:
+      '@babel/core': 7.29.7(supports-color@8.1.1)
+      artichokie: 0.4.5
+      picomatch: 4.0.7
+      rolldown: 1.4.0
+    optionalDependencies:
+      '@babel/runtime': 7.29.7
+      vite: 8.4.2(@types/node@24.13.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0)
+
   '@rolldown/pluginutils@1.0.0-beta.27': {}
 
   '@rolldown/pluginutils@1.0.1': {}
@@ -15850,6 +15862,11 @@ snapshots:
 
   '@sindresorhus/merge-streams@4.0.0': {}
 
+  '@sst-community/astro-sst@4.0.1(astro@7.5.1(@types/node@24.13.3)(esbuild@0.25.6)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0))':
+    dependencies:
+      astro: 7.5.1(@types/node@24.13.3)(esbuild@0.25.6)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0)
+      set-cookie-parser: 2.7.2
+
   '@tailwindcss/node@4.3.3':
     dependencies:
       '@jridgewell/remapping': 2.3.5
@@ -15918,12 +15935,12 @@ snapshots:
       tailwindcss: 4.3.3
       vite: 8.2.0(@types/node@24.13.3)(esbuild@0.25.6)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0)
 
-  '@tailwindcss/vite@4.3.3(vite@8.3.8(@types/node@24.13.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0))':
+  '@tailwindcss/vite@4.3.3(vite@8.4.2(@types/node@24.13.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0))':
     dependencies:
       '@tailwindcss/node': 4.3.3
       '@tailwindcss/oxide': 4.3.3
       tailwindcss: 4.3.3
-      vite: 8.3.8(@types/node@24.13.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0)
+      vite: 8.4.2(@types/node@24.13.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0)
 
   '@tanstack/react-table@8.21.3(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
@@ -16327,10 +16344,6 @@ snapshots:
   arrify@3.0.0: {}
 
   artichokie@0.4.5: {}
-
-  astro-sst@3.1.4:
-    dependencies:
-      set-cookie-parser: 2.7.2
 
   astro@7.5.1(@types/node@24.13.3)(esbuild@0.25.6)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0):
     dependencies:
@@ -21293,6 +21306,23 @@ snapshots:
     optionalDependencies:
       '@types/node': 24.13.3
       esbuild: 0.25.6
+      fsevents: 2.3.3
+      jiti: 2.7.0
+      napi-windows-process-start-time: 0.1.0
+      terser: 5.39.0
+      tsx: 4.23.12
+      yaml: 2.9.0
+
+  vite@8.4.2(@types/node@24.13.3)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.12)(yaml@2.9.0):
+    dependencies:
+      lightningcss: 1.33.0
+      picomatch: 4.0.7
+      postcss: 8.5.34
+      rolldown: 1.4.0
+      tinyglobby: 0.2.17
+    optionalDependencies:
+      '@types/node': 24.13.3
+      esbuild: 0.28.1
       fsevents: 2.3.3
       jiti: 2.7.0
       napi-windows-process-start-time: 0.1.0
