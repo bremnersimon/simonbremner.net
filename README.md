@@ -78,6 +78,10 @@ pnpm dev
 
 The site is available at `http://localhost:4321`.
 
+For formatting on save in VS Code, install the recommended Astro and Biome extensions.
+Astro formats `.astro` files; Biome formats supported JavaScript, TypeScript, JSON,
+CSS, and GraphQL files.
+
 Run the Sanity Studio separately when working with schemas or content:
 
 ```bash

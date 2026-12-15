@@ -4,87 +4,78 @@ import type { SoftwareType } from "@/types/sanity/sanity.types";
 import EquipmentCard from "./EquipmentCard.astro";
 
 type Props = {
-	cameras: Camera[];
-	lenses: Lens[];
-	softwareItems: SoftwareType[];
+  cameras: Camera[];
+  lenses: Lens[];
+  softwareItems: SoftwareType[];
 };
 
 const { cameras, lenses, softwareItems } = Astro.props;
 const softwareCategories = [
-	{ key: "design", label: "Design" },
-	{ key: "development", label: "Development" },
+  { key: "design", label: "Design" },
+  { key: "development", label: "Development" },
 ] as const;
 
 const softwareItemsByCategory = Object.fromEntries(
-	softwareCategories.map(({ key }) => [
-		key,
-		softwareItems.filter((softwareItem) => softwareItem.category === key),
-	]),
+  softwareCategories.map(({ key }) => [
+    key,
+    softwareItems.filter((softwareItem) => softwareItem.category === key),
+  ]),
 );
 ---
 
 <div class="space-y-16">
+  {/* Tech Stack Section */}
+  {softwareItems.length > 0 && (
+    <div class="space-y-6 mt-20">
+      <h3 class="text-lg font-medium text-foreground border-b border-border pb-2">
+        Tech Stack
+      </h3>
+      <div class="space-y-10">
+        {softwareCategories.map(({ key, label }) => {
+          const categoryItems = softwareItemsByCategory[key];
+
+          if (categoryItems.length === 0) {
+            return null;
+          }
+
+          return (
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-muted-foreground">{label}</h4>
+              <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+                {categoryItems.map((softwareItem) => (
+                  <EquipmentCard item={softwareItem} type="software" />
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  )}
   <!-- Camera & Lens Section -->
-      <div class="space-y-6">
-        <h3 class="text-lg font-medium text-foreground border-b border-border pb-2">
-          Camera Gear
-        </h3>
-  {
-    cameras.length > 0 && (
-        <h4 class="text-sm font-medium text-muted-foreground">
-          Cameras
-        </h4>
+  <div class="space-y-6">
+    <h3 class="text-lg font-medium text-foreground border-b border-border pb-2">
+      Camera Gear
+    </h3>
+    {cameras.length > 0 && (
+      <>
+        <h4 class="text-sm font-medium text-muted-foreground">Cameras</h4>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {cameras.map((camera) => (
             <EquipmentCard item={camera} type="camera" />
           ))}
         </div>
-    )
-  }
-  {
-    lenses.length > 0 && (
-        <h4 class="text-sm font-medium text-muted-foreground">
-          Lenses
-        </h4>
+      </>
+    )}
+    {lenses.length > 0 && (
+      <>
+        <h4 class="text-sm font-medium text-muted-foreground">Lenses</h4>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {lenses.map((lens) => (
             <EquipmentCard item={lens} type="lens" />
           ))}
         </div>
-    )
-  }
-    </div>  
+      </>
+    )}
   </div>
-
-  {/* Tech Stack Section */}
-  {
-    softwareItems.length > 0 && (
-      <div class="space-y-6">
-        <h3 class="text-lg font-medium text-foreground border-b border-border pb-2">
-          Tech Stack
-        </h3>
-        <div class="space-y-10">
-          {softwareCategories.map(({ key, label }) => {
-            const categoryItems = softwareItemsByCategory[key];
-
-            if (categoryItems.length === 0) {
-              return null;
-            }
-
-            return (
-              <div class="space-y-4">
-                <h4 class="text-sm font-medium text-muted-foreground">
-                  {label}
-                </h4>
-                <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-                  {categoryItems.map((softwareItem) => (
-                    <EquipmentCard item={softwareItem} type="software" />
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    )
-  }
+</div>
