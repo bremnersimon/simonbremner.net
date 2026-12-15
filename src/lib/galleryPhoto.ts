@@ -1,5 +1,5 @@
-import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import { urlForImage } from "@/lib/sanity";
+import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 
 const GRID_IMAGE_WIDTHS = [360, 480, 640, 768, 1024, 1365] as const;
 const GRID_DEFAULT_WIDTH = 768;

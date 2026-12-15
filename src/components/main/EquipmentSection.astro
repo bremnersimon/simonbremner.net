@@ -4,22 +4,22 @@ import type { SoftwareType } from "@/types/sanity/sanity.types";
 import EquipmentCard from "./EquipmentCard.astro";
 
 type Props = {
-  cameras: Camera[];
-  lenses: Lens[];
-  softwareItems: SoftwareType[];
+	cameras: Camera[];
+	lenses: Lens[];
+	softwareItems: SoftwareType[];
 };
 
 const { cameras, lenses, softwareItems } = Astro.props;
 const softwareCategories = [
-  { key: "design", label: "Design" },
-  { key: "development", label: "Development" },
+	{ key: "design", label: "Design" },
+	{ key: "development", label: "Development" },
 ] as const;
 
 const softwareItemsByCategory = Object.fromEntries(
-  softwareCategories.map(({ key }) => [
-    key,
-    softwareItems.filter((softwareItem) => softwareItem.category === key),
-  ]),
+	softwareCategories.map(({ key }) => [
+		key,
+		softwareItems.filter((softwareItem) => softwareItem.category === key),
+	]),
 );
 ---
 

@@ -61,9 +61,14 @@ const textComponents = {
 	},
 } satisfies Partial<PortableTextReactComponents>;
 
-export function PortfolioRichTextEntry({ value, className }: PortfolioRichTextEntryProps) {
+export function PortfolioRichTextEntry({
+	value,
+	className,
+}: PortfolioRichTextEntryProps) {
 	return (
-		<div className={className || "mx-auto my-20 w-full max-w-[800px] px-5 md:px-0"}>
+		<div
+			className={className || "mx-auto my-20 w-full max-w-[800px] px-5 md:px-0"}
+		>
 			<PortableText
 				value={Array.isArray(value) ? value : [value]}
 				components={textComponents}

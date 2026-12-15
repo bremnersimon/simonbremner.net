@@ -1,32 +1,32 @@
 ---
+import headshot from "@/assets/sb-headshot.jpg";
 import AnimatedHero from "@/components/main/AnimatedHero.astro";
 import Container from "@/components/main/Container.astro";
 import { PortfolioArchive } from "@/components/portfolio/PortfolioArchive";
 import PageLayout from "@/layout/PageLayout.astro";
 import {
-    getPortableTextPlainText,
-    getPortfolioImageUrl,
+	getPortableTextPlainText,
+	getPortfolioImageUrl,
 } from "@/lib/portfolio";
 import { getPortfolioPosts } from "@/lib/sanity";
 import type { PortfolioPost } from "@/types/portfolio";
-import headshot from "@/assets/sb-headshot.jpg";
 
 const posts = (await getPortfolioPosts(48)) as PortfolioPost[];
 const archivePosts = posts.map((post) => {
-    const slug = post.slug?.current;
+	const slug = post.slug?.current;
 
-    return {
-        _id: post._id,
-        headline: post.headline,
-        introduction: getPortableTextPlainText(post.introduction),
-        slug,
-        href: slug ? `/portfolio/${slug}` : undefined,
-        category: post.category || [],
-        serviceTags: post.serviceTags || [],
-        imageUrl: getPortfolioImageUrl(post.heroImage, "archive"),
-        heroImageUrl: getPortfolioImageUrl(post.heroImage, "hero"),
-        imageAlt: post.heroImage?.alt || post.headline || "Portfolio image",
-    };
+	return {
+		_id: post._id,
+		headline: post.headline,
+		introduction: getPortableTextPlainText(post.introduction),
+		slug,
+		href: slug ? `/portfolio/${slug}` : undefined,
+		category: post.category || [],
+		serviceTags: post.serviceTags || [],
+		imageUrl: getPortfolioImageUrl(post.heroImage, "archive"),
+		heroImageUrl: getPortfolioImageUrl(post.heroImage, "hero"),
+		imageAlt: post.heroImage?.alt || post.headline || "Portfolio image",
+	};
 });
 ---
 

@@ -3,13 +3,13 @@ import { urlForImage } from "@/lib/sanity";
 import type { PortfolioInlineImage } from "@/types/portfolio";
 
 interface Props {
-    value: PortfolioInlineImage;
+	value: PortfolioInlineImage;
 }
 
 const { value } = Astro.props;
 const imageUrl = value?.asset
-    ? urlForImage(value).width(1800).fit("max").format("webp").url()
-    : "";
+	? urlForImage(value).width(1800).fit("max").format("webp").url()
+	: "";
 ---
 
 <article class="px-5" aria-label="Image block">

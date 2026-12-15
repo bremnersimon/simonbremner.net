@@ -3,13 +3,13 @@ import { urlForImage } from "@/lib/sanity";
 import type { PortfolioImage } from "@/types/portfolio";
 
 interface Props {
-    heroImage?: PortfolioImage;
+	heroImage?: PortfolioImage;
 }
 
 const { heroImage } = Astro.props;
 const heroUrl = heroImage?.asset
-    ? urlForImage(heroImage).width(2000).fit("max").format("webp").url()
-    : "";
+	? urlForImage(heroImage).width(2000).fit("max").format("webp").url()
+	: "";
 ---
 
 <section class="space-y-3" aria-label="Hero image section">

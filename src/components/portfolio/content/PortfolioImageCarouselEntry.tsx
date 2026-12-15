@@ -19,19 +19,13 @@ export function PortfolioImageCarouselEntry({
 	}
 
 	return (
-		<section
-			className="mx-auto w-full px-5"
-			aria-label="Image grid block"
-		>
+		<section className="mx-auto w-full px-5" aria-label="Image grid block">
 			<div className="grid grid-cols-1 gap-5 md:grid-cols-2">
 				{images.map((image, index) => (
 					<article key={image._key || `${index}`} className="space-y-2">
 						<div className="">
 							<img
-								src={urlForImage(image)
-									.width(900)
-									.format("webp")
-									.url()}
+								src={urlForImage(image).width(900).format("webp").url()}
 								alt={image.alt || `Portfolio image ${index + 1}`}
 								className="w-full border border-foreground/50"
 								loading="lazy"

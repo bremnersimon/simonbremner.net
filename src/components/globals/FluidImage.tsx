@@ -651,7 +651,8 @@ export const FluidImage = ({
 						(item) => item.src === fallbackLogoRef.current,
 					);
 					if (image) {
-						const height = (LOGO_WIDTH * image.naturalHeight) / image.naturalWidth;
+						const height =
+							(LOGO_WIDTH * image.naturalHeight) / image.naturalWidth;
 						logoContext.drawImage(
 							image,
 							(LOGO_CANVAS_SIZE - LOGO_WIDTH) / 2,
@@ -667,7 +668,8 @@ export const FluidImage = ({
 					for (let x = -logoOffset; x < LOGO_CANVAS_SIZE; x += cycle) {
 						for (let i = 0; i < images.length; i++) {
 							const image = images[i];
-							const height = (LOGO_WIDTH * image.naturalHeight) / image.naturalWidth;
+							const height =
+								(LOGO_WIDTH * image.naturalHeight) / image.naturalWidth;
 							logoContext.drawImage(
 								image,
 								x + i * stride,
@@ -679,7 +681,14 @@ export const FluidImage = ({
 					}
 				}
 				gl.bindTexture(gl.TEXTURE_2D, logoEntry.texture);
-				gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, logoCanvas);
+				gl.texImage2D(
+					gl.TEXTURE_2D,
+					0,
+					gl.RGBA,
+					gl.RGBA,
+					gl.UNSIGNED_BYTE,
+					logoCanvas,
+				);
 				logoEntry.loaded = true;
 			}
 			gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
@@ -752,11 +761,26 @@ export const FluidImage = ({
 						}`}
 					>
 						{item.logos ? (
-							<div className="flex h-full w-full items-center justify-center" style={{ backgroundColor: LOGO_BACKGROUND }}>
-								{fallbackLogo && <img src={fallbackLogo} alt="" aria-hidden="true" className="w-[39%]" />}
+							<div
+								className="flex h-full w-full items-center justify-center"
+								style={{ backgroundColor: LOGO_BACKGROUND }}
+							>
+								{fallbackLogo && (
+									<img
+										src={fallbackLogo}
+										alt=""
+										aria-hidden="true"
+										className="w-[39%]"
+									/>
+								)}
 							</div>
 						) : (
-							<img src={item.src} alt="" aria-hidden="true" className="h-full w-full object-cover" />
+							<img
+								src={item.src}
+								alt=""
+								aria-hidden="true"
+								className="h-full w-full object-cover"
+							/>
 						)}
 					</div>
 				))}

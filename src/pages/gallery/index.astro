@@ -1,11 +1,11 @@
 ---
-import PageLayout from "@/layout/PageLayout.astro";
-import Container from "@/components/main/Container.astro";
+import ogImage from "@/assets/main-og-image.jpg";
 import AnimatedHero from "@/components/main/AnimatedHero.astro";
+import Container from "@/components/main/Container.astro";
+import MasonryGallery from "@/components/main/MasonryGallery";
+import PageLayout from "@/layout/PageLayout.astro";
 import { mapGalleryPhoto } from "@/lib/galleryPhoto";
 import { getAllPhotos } from "@/lib/sanity";
-import MasonryGallery from "@/components/main/MasonryGallery";
-import ogImage from "@/assets/main-og-image.jpg";
 
 const initialPhotosPerPage = 6;
 const photos = await getAllPhotos(initialPhotosPerPage, 0);

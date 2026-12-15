@@ -1,41 +1,41 @@
 ---
 import Container from "@/components/main/Container.astro";
 import EquipmentSection from "@/components/main/EquipmentSection.astro";
-import {
-    type PortfolioPortableTextBlock,
-    PortfolioRichTextEntry,
-} from "@/components/portfolio/content/PortfolioRichTextEntry";
 import PortfolioContentRenderer from "@/components/portfolio/PortfolioContentRenderer.astro";
+import {
+	type PortfolioPortableTextBlock,
+	PortfolioRichTextEntry,
+} from "@/components/portfolio/content/PortfolioRichTextEntry";
 import { Separator } from "@/components/shad-ui/separator";
 import PageLayout from "@/layout/PageLayout.astro";
 import {
-    getPortableTextPlainText,
-    getPortfolioImageUrl,
-    getPortfolioTransitionName,
+	getPortableTextPlainText,
+	getPortfolioImageUrl,
+	getPortfolioTransitionName,
 } from "@/lib/portfolio";
 import { getPortfolioPostBySlug } from "@/lib/sanity";
 import type { PortfolioPost } from "@/types/portfolio";
 
 const slug = Astro.params.slug;
 const post = slug
-    ? ((await getPortfolioPostBySlug(slug)) as PortfolioPost | null)
-    : null;
+	? ((await getPortfolioPostBySlug(slug)) as PortfolioPost | null)
+	: null;
 
 if (!post) {
-    Astro.response.status = 404;
+	Astro.response.status = 404;
 }
 
 const heroImageUrl = getPortfolioImageUrl(post?.heroImage, "hero") || undefined;
 
 const seoTitle = post?.headline
-    ? `${post.headline} | Portfolio`
-    : "Portfolio | Simon Bremner";
+	? `${post.headline} | Portfolio`
+	: "Portfolio | Simon Bremner";
 const seoDescription = post?.introduction
-    ? getPortableTextPlainText(post.introduction)
-    : "Portfolio project";
+	? getPortableTextPlainText(post.introduction)
+	: "Portfolio project";
 const imageTransitionName = getPortfolioTransitionName(
-    post?.slug?.current,
-    "image",
+	post?.slug?.current,
+	"image",
 );
 ---
 

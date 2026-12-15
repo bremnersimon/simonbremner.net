@@ -601,7 +601,9 @@ export const Navbar = () => {
 												<span
 													aria-hidden="true"
 													className={`text-primary transition-opacity duration-300 ease-out motion-reduce:transition-none ${
-														highlighted ? "opacity-100" : "opacity-100 md:opacity-0"
+														highlighted
+															? "opacity-100"
+															: "opacity-100 md:opacity-0"
 													}`}
 												>
 													.

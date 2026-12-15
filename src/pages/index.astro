@@ -1,13 +1,13 @@
 ---
-import PageLayout from "@/layout/PageLayout.astro";
-import Container from "@/components/main/Container.astro";
-import { ScrollingServices } from "@/components/main/ScrollingServices";
-import { mapGalleryPhoto } from "@/lib/galleryPhoto";
-import { getAllPhotos } from "@/lib/sanity";
 import ogImage from "@/assets/main-og-image.jpg";
-import photographyImage from "@/assets/photography-home.jpg";
 import designImage from "@/assets/payorsight-home.svg";
 import developmentImage from "@/assets/pe-home.png";
+import photographyImage from "@/assets/photography-home.jpg";
+import Container from "@/components/main/Container.astro";
+import { ScrollingServices } from "@/components/main/ScrollingServices";
+import PageLayout from "@/layout/PageLayout.astro";
+import { mapGalleryPhoto } from "@/lib/galleryPhoto";
+import { getAllPhotos } from "@/lib/sanity";
 
 const initialPhotosPerPage = 6;
 const photos = await getAllPhotos(initialPhotosPerPage, 0);

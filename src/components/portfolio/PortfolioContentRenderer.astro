@@ -5,23 +5,23 @@ import PortfolioCtaEntry from "@/components/portfolio/content/PortfolioCtaEntry.
 import { PortfolioImageCarouselEntry } from "@/components/portfolio/content/PortfolioImageCarouselEntry";
 import PortfolioImageEntry from "@/components/portfolio/content/PortfolioImageEntry.astro";
 import {
-    type PortfolioPortableTextBlock,
-    PortfolioRichTextEntry,
+	type PortfolioPortableTextBlock,
+	PortfolioRichTextEntry,
 } from "@/components/portfolio/content/PortfolioRichTextEntry";
 import PortfolioUnknownEntry from "@/components/portfolio/content/PortfolioUnknownEntry.astro";
 import PortfolioVideoEmbedEntry from "@/components/portfolio/content/PortfolioVideoEmbedEntry.astro";
 import type { PortfolioContentItem } from "@/types/portfolio";
 import type {
-    PortfolioCallout,
-    PortfolioCodeBlock,
-    PortfolioCta,
-    PortfolioImageCarousel,
-    PortfolioInlineImage,
-    PortfolioVideoEmbed,
+	PortfolioCallout,
+	PortfolioCodeBlock,
+	PortfolioCta,
+	PortfolioImageCarousel,
+	PortfolioInlineImage,
+	PortfolioVideoEmbed,
 } from "@/types/portfolio";
 
 interface Props {
-    content?: PortfolioContentItem[];
+	content?: PortfolioContentItem[];
 }
 
 const { content = [] } = Astro.props;

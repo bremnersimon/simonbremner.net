@@ -9,7 +9,6 @@ import { defineConfig, envField } from "astro/config";
 
 import partytown from "@astrojs/partytown";
 
-
 export default defineConfig({
 	output: "server",
 	adapter: aws(),
@@ -39,9 +38,12 @@ export default defineConfig({
 		},
 	},
 	env: {
-    schema: {
-      PUBLIC_PROJECT_ID: envField.string({ context: "server", access: "secret"}),
-      PUBLIC_DATASET: envField.string({ context: "server", access: "secret"}),
-    }
-  }
+		schema: {
+			PUBLIC_PROJECT_ID: envField.string({
+				context: "server",
+				access: "secret",
+			}),
+			PUBLIC_DATASET: envField.string({ context: "server", access: "secret" }),
+		},
+	},
 });

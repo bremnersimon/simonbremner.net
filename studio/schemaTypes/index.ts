@@ -2,10 +2,10 @@ import cameraType from "./cameraType";
 import categoryType from "./categoryType";
 import lensType from "./lensType";
 import photoType from "./photoType";
+import portfolioType from "./portfolioType";
 import socialLinkType from "./socialLinkType";
 import socialSettingsType from "./socialSettingsType";
 import softwareType from "./softwareType";
-import portfolioType from "./portfolioType";
 
 export const schemaTypes = [
 	// Document types
