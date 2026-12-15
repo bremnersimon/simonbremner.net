@@ -113,6 +113,7 @@ function ServiceCard({
 
 export function ScrollingServices({ items }: ScrollingServicesProps) {
 	const sectionRef = useRef<HTMLElement>(null);
+	const lastInput = useRef<"keyboard" | "pointer">("keyboard");
 	const [animated, setAnimated] = useState(false);
 	const [layout, setLayout] = useState({
 		cardHeight: 0,
@@ -138,6 +139,22 @@ export function ScrollingServices({ items }: ScrollingServicesProps) {
 	const gradientProgress = useTransform(cardProgress, (value) =>
 		Math.max(0, Math.min(items.length - 1, value)),
 	);
+
+	useEffect(() => {
+		const onPointerDown = () => {
+			lastInput.current = "pointer";
+		};
+		const onKeyDown = () => {
+			lastInput.current = "keyboard";
+		};
+		document.addEventListener("pointerdown", onPointerDown, true);
+		document.addEventListener("keydown", onKeyDown, true);
+
+		return () => {
+			document.removeEventListener("pointerdown", onPointerDown, true);
+			document.removeEventListener("keydown", onKeyDown, true);
+		};
+	}, []);
 
 	useEffect(() => {
 		const section = sectionRef.current;
@@ -186,7 +203,7 @@ export function ScrollingServices({ items }: ScrollingServicesProps) {
 
 	const revealCard = (index: number) => {
 		const section = sectionRef.current;
-		if (!animated || !section) return;
+		if (!animated || !section || lastInput.current === "pointer") return;
 
 		const start = section.getBoundingClientRect().top + window.scrollY;
 		const offset = 32 + index * (layout.cardHeight + layout.gap) - layout.top;

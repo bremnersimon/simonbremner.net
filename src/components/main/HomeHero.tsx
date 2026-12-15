@@ -40,9 +40,9 @@ export function HomeHero({
 			ref={heroRef}
 			id="gallery"
 			aria-labelledby="home-title"
-			className="w-full px-4 pt-14 pb-20 md:px-8"
+			className="flex min-h-screen min-h-dvh w-full flex-col px-4 pt-20 md:block md:min-h-0 md:px-8 md:pt-14 md:pb-20"
 		>
-			<div className="relative isolate mx-auto aspect-video w-full max-w-[1600px] overflow-hidden bg-background">
+			<div className="relative isolate mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-8 overflow-hidden bg-background md:aspect-video md:block">
 				{/* <motion.img
 					src={backgroundImage}
 					alt=""
@@ -54,23 +54,23 @@ export function HomeHero({
 					}}
 				/>
 				<div className="absolute inset-0 bg-black/40" aria-hidden="true" /> */}
-				<div className="pointer-events-none absolute inset-r-0 bottom-0 right-0 z-20 flex justify-end">
+				<div className="pointer-events-none relative z-20 mt-auto flex w-full shrink-0 justify-center overflow-hidden md:absolute md:inset-r-0 md:right-0 md:bottom-0 md:mt-0 md:w-auto md:justify-end md:overflow-visible">
 					<div
-						className="absolute -z-10 inset-s-0 inset-e-20 inset-bs-60 inset-be-0 bg-primary/50 rounded-full"
+						className="absolute inset-s-[10%] inset-e-[10%] inset-bs-[20%] inset-be-0 -z-10 rounded-full bg-primary/50 md:inset-s-0 md:inset-e-20 md:inset-bs-60"
 						aria-hidden="true"
 					/>
 					<motion.img
 						src={maskImage}
 						alt=""
 						aria-hidden="true"
-						className="h-auto w-4/5 origin-bottom-right"
+						className="h-[50vh] h-[50dvh] w-auto max-w-none shrink-0 origin-bottom md:h-auto md:w-4/5 md:max-w-full md:shrink md:origin-bottom-right"
 						style={{ scale: reducedMotion ? 1 : maskScale }}
 					/>
 				</div>
-				<div className="absolute top-[10%] right-[4%] left-[5%] z-10 text-left">
+				<div className="order-first relative z-10 text-left md:absolute md:top-[10%] md:right-[4%] md:left-[5%]">
 					<h1
 						id="home-title"
-						className="m-0 text-8xl font-bold tracking-[-0.06em] text-foreground"
+						className="m-0 text-[clamp(2.5rem,11vw,5rem)] leading-[1.05] font-bold tracking-[-0.06em] text-foreground [overflow-wrap:anywhere] md:text-8xl md:leading-none md:[overflow-wrap:normal]"
 					>
 						{description}
 						<span className="text-primary">.</span>
