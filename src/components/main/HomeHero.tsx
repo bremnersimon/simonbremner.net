@@ -40,7 +40,7 @@ export function HomeHero({
 			ref={heroRef}
 			id="gallery"
 			aria-labelledby="home-title"
-			className="flex min-h-screen min-h-dvh w-full flex-col px-4 pt-20 md:block md:min-h-0 md:px-8 md:pt-14 md:pb-20"
+			className="flex min-h-screen w-full flex-col px-4 pt-20 md:block md:min-h-screen md:px-8 md:pt-14 pb-0"
 		>
 			<div className="relative isolate mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-8 overflow-hidden bg-background md:aspect-video md:block">
 				{/* <motion.img
@@ -55,22 +55,27 @@ export function HomeHero({
 				/>
 				<div className="absolute inset-0 bg-black/40" aria-hidden="true" /> */}
 				<div className="pointer-events-none relative z-20 mt-auto flex w-full shrink-0 justify-center overflow-hidden md:absolute md:inset-r-0 md:right-0 md:bottom-0 md:mt-0 md:w-auto md:justify-end md:overflow-visible">
-					<div
-						className="absolute inset-s-[10%] inset-e-[10%] inset-bs-[20%] inset-be-0 -z-10 rounded-full bg-primary/50 md:inset-s-0 md:inset-e-20 md:inset-bs-60"
+					{/* <div
+						className="absolute inset-s-[10%] inset-e-[10%] inset-bs-[20%] inset-be-0 -z-10 rounded-full border-primary border-10 md:inset-s-0 md:inset-e-20 md:inset-bs-60"
+						aria-hidden="true"
+					/> */}
+					<img
+					src={backgroundImage}
+						className="absolute inset-s-[10%] inset-e-[10%] inset-bs-[20%] inset-be-0 -z-10 rounded-full md:inset-s-0 md:inset-e-20 md:inset-bs-60"
 						aria-hidden="true"
 					/>
 					<motion.img
 						src={maskImage}
 						alt=""
 						aria-hidden="true"
-						className="h-[50vh] h-[50dvh] w-auto max-w-none shrink-0 origin-bottom md:h-auto md:w-4/5 md:max-w-full md:shrink md:origin-bottom-right"
+						className="h-[50vh] w-auto max-w-none shrink-0 origin-bottom md:h-auto md:w-4/5 md:max-w-full md:shrink md:origin-bottom-right"
 						style={{ scale: reducedMotion ? 1 : maskScale }}
 					/>
 				</div>
 				<div className="order-first relative z-10 text-left md:absolute md:top-[10%] md:right-[4%] md:left-[5%]">
 					<h1
 						id="home-title"
-						className="m-0 text-[clamp(2.5rem,11vw,5rem)] leading-[1.05] font-bold tracking-[-0.06em] text-foreground [overflow-wrap:anywhere] md:text-8xl md:leading-none md:[overflow-wrap:normal]"
+						className="m-0 text-[clamp(2.5rem,11vw,5rem)] leading-[1.05] font-bold tracking-[-0.06em] text-foreground wrap-anywhere md:text-6xl xl:text-8xl md:leading-none md:[overflow-wrap:normal]"
 					>
 						{description}
 						<span className="text-primary">.</span>

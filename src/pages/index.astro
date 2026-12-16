@@ -11,16 +11,15 @@ import { services } from "@/utils/globalContent";
 ---
 
 <PageLayout
-    title="Gallery | Simon Bremner"
-    description="A photography gallery created and curated by Simon Bremner."
-    image={ogImage}
+	title="Gallery | Simon Bremner"
+	description="A photography gallery created and curated by Simon Bremner."
+	image={ogImage}
 >
-
-    <HomeHero
-        client:load
-        backgroundImage={headshotBackground.src}
-        maskImage={headshotMask.src}
-        description={tagline}
-    />
-    <ScrollingServices client:load items={services} />
+	<HomeHero
+		client:load
+		backgroundImage={headshotBackground.src}
+		maskImage={headshotMask.src}
+		description={tagline}
+	/>
+	<ScrollingServices client:load items={services} />
 </PageLayout>
