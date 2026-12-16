@@ -35,28 +35,28 @@ export const services = [
 	{
 		title: "Development",
 		description:
-			"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+			"My approach to development is focused on creating engaging user experience. From data engineering to frontend interactions, I believe applications should be intuitive to use.",
 		imageSrc: developmentImage.src,
 		imageAlt: "development image",
-		linkLabel: "View Portfolio",
+		linkLabel: "View Development Projects",
 		href: "/portfolio?category=development",
 	},
 	{
 		title: "Design",
 		description:
-			"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+			"Design is more than aesthetics. It's about the ability to communicate your organization's identity effectively. I don't just build logos and brands, I create identities that your audiences love to engage.",
 		imageSrc: designImage.src,
 		imageAlt: "design image",
-		linkLabel: "View Portfolio",
+		linkLabel: "View Design Projects",
 		href: "/portfolio?category=design",
 	},
 	{
 		title: "Photography",
 		description:
-			"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+			"In contrast to Design & Development, Photography allows me to engage the world around me. Changing how a viewer perceives the world around them is my ultimate goal.",
 		imageSrc: photographyImage.src,
 		imageAlt: "photography image",
-		linkLabel: "View Gallery",
+		linkLabel: "Visit the Gallery",
 		href: "/gallery",
 	},
 ];

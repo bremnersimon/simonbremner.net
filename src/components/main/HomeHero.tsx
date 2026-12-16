@@ -42,7 +42,7 @@ export function HomeHero({
 			aria-labelledby="home-title"
 			className="flex min-h-screen w-full flex-col px-4 pt-20 md:block md:min-h-screen md:px-8 md:pt-14 pb-0"
 		>
-			<div className="relative isolate mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-8 overflow-hidden bg-background md:aspect-video md:block">
+			<div className="relative isolate mx-auto flex w-full h-full max-w-container flex-1 flex-col gap-8 overflow-hidden bg-background aspect-video md:block">
 				{/* <motion.img
 					src={backgroundImage}
 					alt=""
@@ -61,7 +61,7 @@ export function HomeHero({
 					/> */}
 					<img
 					src={backgroundImage}
-						className="absolute inset-s-[10%] inset-e-[10%] inset-bs-[20%] inset-be-0 -z-10 rounded-full md:inset-s-0 md:inset-e-20 md:inset-bs-60"
+						className="absolute h-full w-full object-cover inset-s-0 inset-e-0 inset-bs-0 inset-be-0 -z-10 rounded-full md:inset-s-0 md:inset-e-20 md:inset-bs-60"
 						aria-hidden="true"
 					/>
 					<motion.img
